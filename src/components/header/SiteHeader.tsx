@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { BurgerIcon } from "@/components/header/BurgerIcon";
+import { BurgerOverlay } from "@/components/header/BurgerOverlay";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { gsap } from "@/lib/gsap";
 
@@ -89,6 +90,7 @@ export function SiteHeader() {
           </div>
         </div>
       </div>
+      <BurgerOverlay open={menuOpen} onClose={() => setMenuOpen(false)} />
     </header>
   );
 }
