@@ -25,3 +25,14 @@ Object.defineProperty(document, "fonts", {
     addEventListener: () => () => {},
   },
 });
+
+// gsap's _getMatrix reparents any element whose offsetParent is null to
+// <html> "to measure it" and reinserts it — jsdom always reports null, and
+// the round-trip shuffles sibling text nodes. Make jsdom look laid-out so
+// gsap never reparents (browsers never hit this branch).
+Object.defineProperty(HTMLElement.prototype, "offsetParent", {
+  get() {
+    return document.body;
+  },
+  configurable: true,
+});
