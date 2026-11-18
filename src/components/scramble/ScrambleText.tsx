@@ -72,6 +72,8 @@ export function ScrambleText({
     }
     stop();
     startRef.current = performance.now();
+    // first frame lands synchronously — hover feedback must be instant
+    if (spanRef.current) spanRef.current.textContent = scrambleAt(text, 0, glyphs);
     const fn = () => {
       const elapsed = (performance.now() - startRef.current) / 1000;
       const progress = elapsed / duration;
