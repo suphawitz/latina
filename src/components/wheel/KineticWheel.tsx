@@ -60,7 +60,7 @@ export function KineticWheel({
     return () => ro.disconnect();
   }, []);
 
-  if (reduced || narrow) return <FlatList items={items} />;
+  if (reduced || narrow) return <FlatList items={items} showPreview={showPreview} />;
 
   return (
     <Wheel3D
@@ -74,7 +74,13 @@ export function KineticWheel({
   );
 }
 
-function FlatList({ items }: { items: WheelItem[] }) {
+function FlatList({
+  items,
+  showPreview = true,
+}: {
+  items: WheelItem[];
+  showPreview?: boolean;
+}) {
   const [active, setActive] = useState(0);
   const item = items[Math.min(active, items.length - 1)];
   return (
