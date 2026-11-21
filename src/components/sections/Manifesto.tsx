@@ -6,7 +6,7 @@ import { WordReveal } from "@/components/text/reveals";
 
 export function Manifesto() {
   return (
-    <section className="px-5 py-20 tablet:px-6 tablet:py-[104px] desktop:px-8 desktop:py-[140px]">
+    <section data-section="manifesto" className="px-5 py-20 tablet:px-6 tablet:py-[104px] desktop:px-8 desktop:py-[140px]">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-12 desktop:flex-row desktop:gap-8">
         <div className="flex flex-col gap-3 desktop:w-[280px] desktop:shrink-0">
           <p className="mono-label text-muted">(00) Manifesto</p>

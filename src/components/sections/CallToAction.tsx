@@ -10,7 +10,7 @@ import { CharReveal } from "@/components/text/reveals";
  */
 export function CallToAction() {
   return (
-    <section className="px-5 pb-20 pt-24 tablet:px-6 tablet:pb-[140px] tablet:pt-[120px] desktop:px-8 desktop:pb-[180px] desktop:pt-[160px]">
+    <section data-section="cta" className="px-5 pb-20 pt-24 tablet:px-6 tablet:pb-[140px] tablet:pt-[120px] desktop:px-8 desktop:pb-[180px] desktop:pt-[160px]">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10">
         <p className="mono-label text-muted">(06) Next</p>
         <CharReveal
