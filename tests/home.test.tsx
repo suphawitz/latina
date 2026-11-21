@@ -19,11 +19,28 @@ const FIXTURE_ARTICLES = [
   { slug: "motion-asset", category: "Motion", date: "Jun 11, 2026", title: "Motion is a brand asset", cover: "/x.jpg" },
 ];
 
+const FIXTURE_SERVICES = FIXTURE_PROJECTS.map((p, i) => ({
+  title: `Service ${i + 1}`,
+  text: `Service ${i + 1} description.`,
+  tags: ["Tag"],
+  image: "/x.jpg",
+}));
+
+const FIXTURE_TRAIL = Array.from({ length: 6 }, (_, i) => `/trail-${i}.jpg`);
+
+const renderHome = () =>
+  render(
+    <HomeSections
+      projects={FIXTURE_PROJECTS}
+      articles={FIXTURE_ARTICLES}
+      services={FIXTURE_SERVICES}
+      trailImages={FIXTURE_TRAIL}
+    />,
+  );
+
 describe("HomeSections order", () => {
   it("renders all 8 sections in source order", () => {
-    const { container } = render(
-      <HomeSections projects={FIXTURE_PROJECTS} articles={FIXTURE_ARTICLES} />,
-    );
+    const { container } = renderHome();
     const order = [
       "manifesto",
       "selected-work",
@@ -44,20 +61,20 @@ describe("HomeSections order", () => {
   });
 
   it("capabilities holds the kinetic wheel with 6 services", () => {
-    render(<HomeSections projects={FIXTURE_PROJECTS} articles={FIXTURE_ARTICLES} />);
+    renderHome();
     expect(document.querySelectorAll('[role="option"]').length).toBe(6);
     expect(document.querySelector('[data-testid="wheel-viewport"]')).not.toBeNull();
   });
 
   it("clients marquee has 6 clients", () => {
-    render(<HomeSections projects={FIXTURE_PROJECTS} articles={FIXTURE_ARTICLES} />);
+    renderHome();
     const marquee = document.querySelector('[role="marquee"]')!;
     expect(marquee.getAttribute("aria-label")).toContain("Nothing Studio");
     expect(marquee.getAttribute("aria-label")).toContain("Museo Nuevo");
   });
 
   it("playground + journal + CTA wired with fixture data", () => {
-    render(<HomeSections projects={FIXTURE_PROJECTS} articles={FIXTURE_ARTICLES} />);
+    renderHome();
     expect(document.querySelector('[data-testid="trail-section"]')).not.toBeNull();
     expect(screen.getAllByText(/Notes from the studio/).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: /Start a project/ }).length).toBeGreaterThan(0);
