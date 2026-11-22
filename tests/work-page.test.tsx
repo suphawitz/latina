@@ -6,9 +6,11 @@ afterEach(cleanup);
 
 describe("/work", () => {
   it("renders intro: label, h1, filter line, description", () => {
-    render(<WorkPage />);
+    const { container } = render(<WorkPage />);
     expect(screen.getByText("(Index) Work — 2019 → 2026")).toBeInTheDocument();
-    expect(screen.getByText("Selected work for brave clients.")).toBeInTheDocument();
+    expect(container.querySelector("h1")!.textContent).toBe(
+      "Selected work for brave clients.",
+    );
     expect(
       screen.getByText("Identity · Websites · Motion · Campaigns · Products"),
     ).toBeInTheDocument();
@@ -28,6 +30,7 @@ describe("/work", () => {
     const links = screen.getAllByRole("link", { name: /Soft Machines/ });
     expect(links[0].getAttribute("href")).toBe("/work/soft-machines");
     expect(screen.getAllByText("2026").length).toBeGreaterThan(0);
+    expect(screen.getAllByTestId("project-card").length).toBe(6);
   });
 
   it("renders CTA block", () => {
