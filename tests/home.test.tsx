@@ -1,4 +1,4 @@
-import { render, cleanup } from "@testing-library/react";
+import { render, screen, cleanup } from "@testing-library/react";
 import { HomeSections } from "@/components/sections/HomeSections";
 import { afterEach, describe, expect, it } from "vitest";
 
