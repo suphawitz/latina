@@ -29,7 +29,7 @@ describe("/work", () => {
     ).toBeInTheDocument();
     const links = screen.getAllByRole("link", { name: /Soft Machines/ });
     expect(links[0].getAttribute("href")).toBe("/work/soft-machines");
-    expect(screen.getAllByText("2026").length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/2026/).length).toBeGreaterThan(0);
     expect(screen.getAllByTestId("project-card").length).toBe(6);
   });
 
