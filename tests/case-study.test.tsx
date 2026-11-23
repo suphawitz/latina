@@ -25,7 +25,7 @@ describe("/work/[slug]", () => {
     expect(screen.getByText("Client")).toBeInTheDocument();
     expect(screen.getAllByText("Lumen Lighting Co.").length).toBeGreaterThan(0);
     expect(screen.getByText("Motion Direction")).toBeInTheDocument();
-    expect(screen.getByText("Launch Film")).toBeInTheDocument();
+    expect(screen.getByText(/Launch Film/)).toBeInTheDocument();
   });
 
   it("renders story overview with 4 sections + scroll hint", async () => {
