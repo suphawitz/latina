@@ -67,3 +67,17 @@ body {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* Lanyard marquee strip — slow linear loop (studio badges) */
+.lanyard-marquee {
+  display: flex;
+  width: max-content;
+  animation: lanyard-scroll 24s linear infinite;
+}
+@keyframes lanyard-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lanyard-marquee { animation: none; }
+}
