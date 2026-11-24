@@ -64,8 +64,9 @@ describe("/services", () => {
     );
     // wheel
     expect(document.querySelectorAll('[role="option"]').length).toBe(6);
-    // accordion detail: 6 rows, first open
-    const rows = document.querySelectorAll('[data-testid="accordion-row"]');
+    // accordion detail: 6 rows in the FIRST accordion (FAQ adds 4 more)
+    const detailAccordion = document.querySelector('[data-testid="accordion-row"]')!.parentElement!;
+    const rows = detailAccordion.querySelectorAll('[data-testid="accordion-row"]');
     expect(rows.length).toBe(6);
     expect(rows[0].getAttribute("data-open")).toBe("true");
     // process
