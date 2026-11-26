@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { HomeSections } from "@/components/sections/HomeSections";
 import { projects } from "@/data/projects";
 import { articles } from "@/data/articles";
@@ -11,6 +12,8 @@ const TRAIL_IMAGES = [
   "/images/trail-05.jpg",
   "/images/trail-06.jpg",
 ];
+
+export const metadata: Metadata = { title: "LATINA DEV — Creative Agency" };
 
 export default function Home() {
   return (
