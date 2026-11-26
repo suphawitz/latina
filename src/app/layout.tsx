@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/header/SiteHeader";
 import { SiteFooter } from "@/components/footer/SiteFooter";
 import { CustomCursor } from "@/components/cursor/CustomCursor";
+import { ScrollRestoration } from "@/components/scroll/ScrollRestoration";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
       </head>
       <body className="flex min-h-full flex-col">
+        <ScrollRestoration />
         <SiteHeader />
         {children}
         <SiteFooter />
