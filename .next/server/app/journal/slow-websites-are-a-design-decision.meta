@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/journal/layout,_N_T_/journal/[slug]/layout,_N_T_/journal/[slug]/page,_N_T_/journal/slow-websites-are-a-design-decision"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/4ae1299898b11405025c37a282850f6aa4202abb0d7f59eb79481f3532577daf/$/journal/slow-websites-are-a-design-decision",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/journal/[slug]/page"
+    },
+    "isFallback": false
+  }
+}

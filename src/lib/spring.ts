@@ -5,7 +5,8 @@ import { gsap } from "@/lib/gsap";
 export type SpringConfig = {
   stiffness: number;
   damping: number;
-  mass: number;
+  /** Optional — framer semantics: defaults to 1. */
+  mass?: number;
 };
 
 /**
@@ -17,7 +18,7 @@ export class SpringValue {
   private x: number;
   private v = 0;
   private target: number;
-  private config: SpringConfig;
+  private config: Required<SpringConfig>;
   private listeners = new Set<(v: number) => void>();
   private tickFn: (() => void) | null = null;
   private lastTime: number | null = null;
@@ -26,7 +27,7 @@ export class SpringValue {
   constructor(initial: number, config: SpringConfig) {
     this.x = initial;
     this.target = initial;
-    this.config = config;
+    this.config = { ...config, mass: config.mass ?? 1 };
     this.attach();
   }
 

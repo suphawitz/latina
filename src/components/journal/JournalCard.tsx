@@ -1,7 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import type { JournalArticleMeta } from "@/components/journal/JournalCard";
+
+export type JournalArticleMeta = {
+  slug: string;
+  category: string;
+  date: string;
+  title: string;
+  cover: string;
+};
 
 /**
  * Journal card (spec §Journal): clipped 300px cover, hover scale 1.06

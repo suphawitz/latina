@@ -1,0 +1,12 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/favicon.ico/route": "/favicon.ico",
+  "/journal/[slug]/page": "/journal/[slug]",
+  "/page": "/",
+  "/services/page": "/services",
+  "/work/page": "/work",
+  "/contact/page": "/contact",
+  "/journal/page": "/journal",
+  "/studio/page": "/studio",
+  "/work/[slug]/page": "/work/[slug]"
+}

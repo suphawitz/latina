@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/work/layout,_N_T_/work/[slug]/layout,_N_T_/work/[slug]/page,_N_T_/work/soft-machines"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/019267d7d0c7835dd85222bbf6a05cbfe3887a4775e74d8581b6f6e2aa6b375d/$/work/soft-machines",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/work/[slug]/page"
+    },
+    "isFallback": false
+  }
+}

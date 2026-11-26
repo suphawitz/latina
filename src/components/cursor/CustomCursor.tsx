@@ -56,8 +56,8 @@ export function CustomCursor({
   useEffect(() => {
     x.current = new SpringValue(-100, { stiffness: 380, damping: 32, mass: 0.5 });
     y.current = new SpringValue(-100, { stiffness: 380, damping: 32, mass: 0.5 });
-    w.current = new SpringValue(size, { stiffness: 300, damping: 26 });
-    h.current = new SpringValue(size, { stiffness: 300, damping: 26 });
+    w.current = new SpringValue(size, { stiffness: 300, damping: 26, mass: 1 });
+    h.current = new SpringValue(size, { stiffness: 300, damping: 26, mass: 1 });
     const unsubs = [
       x.current.onUpdate((v) => {
         if (posRef.current && y.current)

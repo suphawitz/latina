@@ -220,7 +220,8 @@ function Wheel3D({
     const unsubs = [
       rotationSpring.current.onUpdate((v) => {
         setRotation(v);
-        if (wheelRef.current) wheelRef.current.style.rotateX = `${v}deg`;
+        if (wheelRef.current)
+          wheelRef.current.style.transform = `rotateX(${v}deg) translateZ(${-radius}px)`;
         const idx = Math.max(
           0,
           Math.min(n - 1, Math.round(v / step)),

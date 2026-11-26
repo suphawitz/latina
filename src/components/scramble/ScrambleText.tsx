@@ -129,14 +129,12 @@ export function ScrambleText({
     </span>
   );
 
-  const Tag = link ? "a" : "p";
-  const linkProps = link
-    ? { href: link, ...(link.startsWith("mailto:") ? {} : {}) }
-    : {};
+  const Tag = (link ? "a" : "p") as "a";
+  const linkProps = link ? { href: link } : {};
 
   return (
     <Tag
-      ref={ref as React.RefObject<HTMLElement>}
+      ref={ref as React.RefObject<HTMLAnchorElement>}
       onMouseEnter={onMouseEnter}
       className={`transition-colors duration-200 [font-variant-numeric:tabular-nums] w-max max-w-full hover:text-accent ${className ?? ""}`}
       aria-label={text}

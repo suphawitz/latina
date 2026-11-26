@@ -7,7 +7,7 @@ import { NAV_LINKS } from "@/components/header/SiteHeader";
 import { BurgerIcon } from "@/components/header/BurgerIcon";
 import { gsap } from "@/lib/gsap";
 
-const EASE = [0.76, 0, 0.24, 1] as const;
+const EASE = "menu";
 
 /**
  * Fullscreen burger menu — clip-path reveal from the top, per-link rise
