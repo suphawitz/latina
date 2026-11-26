@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { render, screen, cleanup } from "@testing-library/react";
 import { HomeSections } from "@/components/sections/HomeSections";
 import { afterEach, describe, expect, it } from "vitest";
@@ -58,6 +60,12 @@ describe("HomeSections order", () => {
     });
     const sorted = [...tops].sort((a, b) => a - b);
     expect(tops).toEqual(sorted);
+  });
+
+  it("home page mounts HeroScroll before HomeSections", () => {
+    const src = fs.readFileSync(path.join(process.cwd(), "src/app/page.tsx"), "utf8");
+    expect(src.indexOf("<HeroScroll")).toBeGreaterThan(-1);
+    expect(src.indexOf("<HeroScroll")).toBeLessThan(src.indexOf("<HomeSections"));
   });
 
   it("capabilities holds the kinetic wheel with 6 services", () => {
