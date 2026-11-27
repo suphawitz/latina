@@ -14,6 +14,9 @@ export type WheelItem = {
   image: string;
 };
 
+/** Fixed-precision style strings — server and client must match exactly. */
+const f3 = (n: number) => n.toFixed(3);
+
 const LABEL = {
   fontFamily: "var(--font-geist-mono), ui-monospace, monospace",
   fontSize: 11,
@@ -364,7 +367,10 @@ function Wheel3D({
               ref={wheelRef}
               aria-hidden="true"
               className="absolute left-0 right-0 top-1/2 h-0"
-              style={{ transformStyle: "preserve-3d", transform: `translateZ(${-radius}px)` }}
+              style={{
+                transformStyle: "preserve-3d",
+                transform: `translateZ(${f3(-radius)}px)`,
+              }}
             >
               {items.map((it, i) => {
                 const faceAngle = -i * step;
@@ -379,11 +385,11 @@ function Wheel3D({
                     onClick={() => goToIndex(i)}
                     className="absolute left-0 right-0 flex cursor-pointer items-center justify-between gap-4"
                     style={{
-                      height: visualH,
-                      top: -visualH / 2,
-                      transform: `rotateX(${faceAngle}deg) translateZ(${radius}px)`,
+                      height: `${f3(visualH)}px`,
+                      top: `${f3(-visualH / 2)}px`,
+                      transform: `rotateX(${faceAngle}deg) translateZ(${f3(radius)}px)`,
                       backfaceVisibility: "hidden",
-                      opacity,
+                      opacity: f3(opacity),
                     }}
                   >
                     <span

@@ -29,7 +29,11 @@ export function LiveClock({ timeZone }: { timeZone: string }) {
   }, [timeZone]);
 
   return (
-    <time dateTime={time === "–:–:–" ? undefined : time} data-testid="live-clock">
+    <time
+      suppressHydrationWarning
+      dateTime={time === "–:–:–" ? undefined : time}
+      data-testid="live-clock"
+    >
       {time}
     </time>
   );
