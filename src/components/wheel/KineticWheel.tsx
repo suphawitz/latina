@@ -178,6 +178,7 @@ function Wheel3D({
   perspective: number;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const wheelRef = useRef<HTMLDivElement>(null);
   const blurRef = useRef<HTMLDivElement>(null);
@@ -198,9 +199,11 @@ function Wheel3D({
   const scrollBaseRef = useRef(0);
   const dragOffsetRef = useRef(0);
 
-  // measure preview height → container scroll length
+  // measure the sticky row (content-driven) → container scroll length.
+  // Observing the container itself would feed back (height = measured + N*320
+  // re-measured every RO cycle → runaway page height).
   useEffect(() => {
-    const el = containerRef.current;
+    const el = stickyRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver((entries) => {
       const h = Math.round(entries[0].contentRect.height);
@@ -319,8 +322,9 @@ function Wheel3D({
       style={{ height: previewH + Math.max(0, n - 1) * scrollPerItem }}
     >
       <div
+        ref={stickyRef}
         className="sticky flex w-full items-center gap-16"
-        style={{ top: stickyTop, gridTemplateColumns: undefined }}
+        style={{ top: stickyTop }}
       >
         <div
           ref={viewportRef}

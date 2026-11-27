@@ -28,7 +28,11 @@ export function ImageTrail({
 }) {
   const reduced = useReducedMotion();
   const fine = useFinePointer();
-  const animate = !reduced && fine;
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  // SSR + first paint render the static grid; the trail activates after
+  // hydration so the fine-pointer branch never mismatches server HTML.
+  const animate = mounted && !reduced && fine;
 
   const lastPoint = useRef<{ x: number; y: number } | null>(null);
   const counter = useRef(0);

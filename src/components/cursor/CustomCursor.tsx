@@ -38,6 +38,8 @@ export function CustomCursor({
 }) {
   const reduced = useReducedMotion();
   const fine = useFinePointer();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const [mode, setMode] = useState<Mode>("default");
   const [label, setLabel] = useState("");
   const [active, setActive] = useState(false);
@@ -166,7 +168,7 @@ export function CustomCursor({
     };
   }, [fine, reduced, size, viewLabel]);
 
-  if (!fine || reduced) return null;
+  if (!mounted || !fine || reduced) return null;
 
   const isLabel = mode === "label";
   const isMagnet = mode === "magnet";
