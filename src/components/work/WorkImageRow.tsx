@@ -81,6 +81,11 @@ function AccordionRow({
     };
   }, [projects.length]);
 
+  // drive the flexGrow springs — state alone never moves the widths
+  const setGrow = (target: number) => {
+    growRef.current.forEach((spring, i) => spring.set(i === target ? EXPAND : 1));
+  };
+
   const onKeyNav = (e: React.KeyboardEvent, index: number) => {
     let next = -1;
     if (e.key === "ArrowRight" || e.key === "ArrowDown")
@@ -112,8 +117,14 @@ function AccordionRow({
             data-cursor="View"
             data-expanded={String(expanded)}
             aria-label={`${p.title} — ${p.category}, ${p.year}`}
-            onMouseEnter={() => setHovered(i)}
-            onFocus={() => setHovered(i)}
+            onMouseEnter={() => {
+              setHovered(i);
+              setGrow(i);
+            }}
+            onFocus={() => {
+              setHovered(i);
+              setGrow(i);
+            }}
             onKeyDown={(e) => onKeyNav(e, i)}
             className="group relative block min-w-0 overflow-hidden rounded-[4px] no-underline outline-offset-3"
             style={{ flexBasis: 0, flexGrow: 1 }}

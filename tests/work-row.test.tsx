@@ -1,4 +1,4 @@
-import { render, screen, cleanup, fireEvent, act } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, act, waitFor } from "@testing-library/react";
 import { WorkImageRow, type WorkRowProject } from "@/components/work/WorkImageRow";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -34,12 +34,22 @@ describe("WorkImageRow (desktop accordion)", () => {
     expect(screen.getAllByText("2026").length).toBeGreaterThan(0);
   });
 
-  it("hover expands hovered card and compresses others", () => {
+  it("hover expands hovered card and compresses others", async () => {
     render(<WorkImageRow projects={FIXTURE} />);
     const cards = document.querySelectorAll('[data-testid="work-card"]');
     hoverCard(0);
     expect(cards[0].getAttribute("data-expanded")).toBe("true");
     expect(cards[1].getAttribute("data-expanded")).toBe("false");
+    // springs must actually be driven: flexGrow animates toward 6 / 1
+    await waitFor(
+      () => {
+        const grow0 = parseFloat((cards[0] as HTMLElement).style.flexGrow);
+        expect(grow0).toBeGreaterThan(5.5);
+        const grow1 = parseFloat((cards[1] as HTMLElement).style.flexGrow);
+        expect(grow1).toBeLessThan(1.5);
+      },
+      { timeout: 2500 },
+    );
     hoverCard(3);
     expect(cards[3].getAttribute("data-expanded")).toBe("true");
     expect(cards[0].getAttribute("data-expanded")).toBe("false");
