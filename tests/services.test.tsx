@@ -62,8 +62,8 @@ describe("/services", () => {
     expect(container.querySelector("h1")!.textContent).toBe(
       "Six disciplines. One stubborn studio.",
     );
-    // wheel
-    expect(document.querySelectorAll('[role="option"]').length).toBe(6);
+    // services list (flat rows, hover-select)
+    expect(document.querySelectorAll('[data-testid="wheel-list-row"]').length).toBe(6);
     // accordion detail: 6 rows in the FIRST accordion (FAQ adds 4 more)
     const detailAccordion = document.querySelector('[data-testid="accordion-row"]')!.parentElement!;
     const rows = detailAccordion.querySelectorAll('[data-testid="accordion-row"]');

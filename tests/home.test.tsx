@@ -68,10 +68,10 @@ describe("HomeSections order", () => {
     expect(src.indexOf("<HeroScroll")).toBeLessThan(src.indexOf("<HomeSections"));
   });
 
-  it("capabilities holds the kinetic wheel with 6 services", () => {
+  it("capabilities holds the services list with 6 rows + preview", () => {
     renderHome();
-    expect(document.querySelectorAll('[role="option"]').length).toBe(6);
-    expect(document.querySelector('[data-testid="wheel-viewport"]')).not.toBeNull();
+    expect(document.querySelectorAll('[data-testid="wheel-list-row"]').length).toBe(6);
+    expect(document.querySelector('[role="option"]')).not.toBeNull();
   });
 
   it("clients marquee has 6 clients", () => {

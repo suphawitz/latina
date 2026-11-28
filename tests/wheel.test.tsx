@@ -1,33 +1,8 @@
 import { render, screen, cleanup, fireEvent, act } from "@testing-library/react";
-import { radiusFor, opacityFor, blurFor } from "@/lib/wheelMath";
 import { KineticWheel, type WheelItem } from "@/components/wheel/KineticWheel";
 import { afterEach, describe, expect, it } from "vitest";
 
 afterEach(cleanup);
-
-describe("wheelMath", () => {
-  it("radiusFor: itemH/2 / tan(step/2)", () => {
-    const expected = 88.2 / 2 / Math.tan((22 / 2) * (Math.PI / 180));
-    expect(radiusFor(88.2, 22)).toBeCloseTo(expected, 6);
-    expect(radiusFor(88.2, 22)).toBeCloseTo(226.87, 1);
-  });
-
-  it("opacityFor: cos(distance)^1.6 clamped at 90°", () => {
-    expect(opacityFor(0, 0, 22)).toBeCloseTo(1, 6);
-    const cos22 = Math.cos((22 * Math.PI) / 180);
-    expect(opacityFor(22, 0, 22)).toBeCloseTo(Math.pow(cos22, 1.6), 6);
-    expect(opacityFor(90, 0, 22)).toBeCloseTo(0, 6);
-    // beyond 90° stays 0
-    expect(opacityFor(180, 0, 22)).toBe(0);
-  });
-
-  it("blurFor: min(|y|/3000, 0.8)", () => {
-    expect(blurFor(0)).toBe(0);
-    expect(blurFor(3000)).toBeCloseTo(0.8);
-    expect(blurFor(9000)).toBeCloseTo(0.8);
-    expect(blurFor(1500)).toBeCloseTo(0.5);
-  });
-});
 
 const SERVICES: WheelItem[] = [
   { title: "Brand Identity", text: "Names, marks and living systems.", tags: ["Strategy", "Naming", "Visual System"], image: "/images/work-soft-machines-cover.jpg" },
@@ -46,85 +21,50 @@ function activeIndex() {
   return -1;
 }
 
-describe("KineticWheel", () => {
-  it("renders 6 options with counter, first selected, preview visible", () => {
+describe("KineticWheel (flat list)", () => {
+  it("renders 6 selectable rows in normal flow, first active, preview visible", () => {
     render(<KineticWheel items={SERVICES} />);
-    const options = document.querySelectorAll('[role="option"]');
-    expect(options.length).toBe(6);
-    expect(options[0].getAttribute("aria-selected")).toBe("true");
+    const rows = document.querySelectorAll('[data-testid="wheel-list-row"]');
+    expect(rows.length).toBe(6);
+    expect(activeIndex()).toBe(0);
     expect(screen.getAllByText("(01/06)").length).toBeGreaterThan(0);
     expect(screen.getByText(/Names, marks and living systems/)).toBeInTheDocument();
+    // rows scroll with the document — no sticky viewport rig
+    expect(document.querySelector('[data-testid="wheel-viewport"]')).toBeNull();
   });
 
-  it("ArrowDown activates next item; ArrowUp goes back", () => {
+  it("hover selects a row and swaps the preview", () => {
     render(<KineticWheel items={SERVICES} />);
-    const viewport = document.querySelector('[data-testid="wheel-viewport"]')!;
+    const rows = document.querySelectorAll('[data-testid="wheel-list-row"] button');
     act(() => {
-      fireEvent.keyDown(viewport, { key: "ArrowDown" });
+      fireEvent.mouseEnter(rows[1]);
     });
     expect(activeIndex()).toBe(1);
-    act(() => {
-      fireEvent.keyDown(viewport, { key: "ArrowDown" });
-    });
-    expect(activeIndex()).toBe(2);
-    act(() => {
-      fireEvent.keyDown(viewport, { key: "ArrowUp" });
-    });
-    expect(activeIndex()).toBe(1);
+    expect(screen.getByText(/Fast, editorial/)).toBeInTheDocument();
+    expect(screen.getAllByText("(02/06)").length).toBeGreaterThan(0);
   });
 
-  it("drag: pointer down + move dy 100 → rotation offset −35", () => {
+  it("click selects a row", () => {
     render(<KineticWheel items={SERVICES} />);
-    const viewport = document.querySelector('[data-testid="wheel-viewport"]')!;
+    const rows = document.querySelectorAll('[data-testid="wheel-list-row"] button');
     act(() => {
-      fireEvent.pointerDown(viewport, { pointerId: 1, clientY: 100 });
-      fireEvent.pointerMove(viewport, { pointerId: 1, clientY: 200 });
-    });
-    const rot = parseFloat(viewport.getAttribute("data-rotation")!);
-    expect(rot).toBeCloseTo(-35, 0);
-    act(() => {
-      fireEvent.pointerUp(viewport, { pointerId: 1, clientY: 200 });
-    });
-  });
-
-  it("click item selects it and preview swaps", () => {
-    render(<KineticWheel items={SERVICES} />);
-    const options = document.querySelectorAll('[role="option"]');
-    act(() => {
-      fireEvent.click(options[3]);
+      fireEvent.click(rows[3]);
     });
     expect(activeIndex()).toBe(3);
     expect(screen.getByText("Campaigns")).toBeInTheDocument();
-    expect(screen.getAllByText("(04/06)").length).toBeGreaterThan(0);
   });
 
-  it("reduced motion renders flat list without 3D viewport", () => {
-    window.matchMedia = ((q: string) =>
-      ({
-        matches: q === "(prefers-reduced-motion: reduce)",
-        media: q,
-        onchange: null,
-        addEventListener: () => () => {},
-        removeEventListener: () => {},
-        addListener: () => {},
-        removeListener: () => {},
-        dispatchEvent: () => false,
-      }) as unknown as MediaQueryList) as typeof window.matchMedia;
+  it("keyboard focus selects a row", () => {
     render(<KineticWheel items={SERVICES} />);
-    expect(document.querySelector('[data-testid="wheel-viewport"]')).toBeNull();
-    const rows = document.querySelectorAll('[data-testid="wheel-list-row"]');
-    expect(rows.length).toBe(6);
-    // restore
-    window.matchMedia = ((q: string) =>
-      ({
-        matches: false,
-        media: q,
-        onchange: null,
-        addEventListener: () => () => {},
-        removeEventListener: () => {},
-        addListener: () => {},
-        removeListener: () => {},
-        dispatchEvent: () => false,
-      }) as unknown as MediaQueryList) as typeof window.matchMedia;
+    const rows = document.querySelectorAll('[data-testid="wheel-list-row"] button');
+    act(() => {
+      fireEvent.focus(rows[2]);
+    });
+    expect(activeIndex()).toBe(2);
+  });
+
+  it("preview can be hidden", () => {
+    render(<KineticWheel items={SERVICES} showPreview={false} />);
+    expect(screen.queryByText("(01/06)")).toBeNull();
   });
 });
