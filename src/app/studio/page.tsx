@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { WordReveal } from "@/components/text/reveals";
 import { Button } from "@/components/ui/Button";
@@ -21,7 +22,7 @@ function Lanyard({
   return (
     <div
       data-testid="lanyard"
-      className="flex flex-col overflow-hidden rounded-[6px] border border-border bg-surface"
+      className="flex flex-col overflow-hidden rounded-[6px] border border-border bg-surface transition-transform duration-300 ease-out hover:-rotate-1 hover:scale-[1.02]"
     >
       {/* punched hole */}
       <div className="flex justify-center pt-4">
@@ -86,11 +87,15 @@ export default function StudioPage() {
           data-testid="studio-image"
           className="mx-auto w-full max-w-[1440px] overflow-hidden rounded-[4px]"
         >
-          <img
-            src="/images/studio-workspace.jpg"
-            alt="Inside the LATINA DEV studio"
-            className="h-[min(64vh,560px)] w-full object-cover"
-          />
+          <div className="relative h-[min(64vh,560px)] w-full">
+            <Image
+              src="/images/studio-workspace.jpg"
+              alt="Inside the LATINA DEV studio"
+              fill
+              sizes="(max-width: 810px) 100vw, 100vw"
+              className="object-cover"
+            />
+          </div>
         </div>
       </section>
 

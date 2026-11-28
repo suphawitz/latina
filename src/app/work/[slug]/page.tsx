@@ -1,4 +1,6 @@
+import Image from "next/image";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseStory, nextProject, projects } from "@/data/projects";
 import { pad2 } from "@/lib/format";
@@ -70,10 +72,12 @@ export default async function CaseStudyPage({
             className="relative w-full overflow-hidden rounded-[4px]"
             style={{ height: "min(72vh, 640px)" }}
           >
-            <img
+            <Image
               src={project.cover}
               alt={project.title}
-              className="absolute inset-0 h-full w-full object-cover"
+              fill
+              sizes="(max-width: 810px) 100vw, 100vw"
+              className="object-cover"
             />
           </div>
         </div>
@@ -129,10 +133,12 @@ export default async function CaseStudyPage({
               className="relative w-full overflow-hidden rounded-[4px]"
               style={{ height: 420 }}
             >
-              <img
+              <Image
                 src={src}
                 alt={`${project.title} — view ${pad2(i + 1)}`}
-                className="absolute inset-0 h-full w-full object-cover"
+                fill
+                sizes="(max-width: 810px) 100vw, 50vw"
+                className="object-cover"
               />
             </div>
           ))}
@@ -160,7 +166,7 @@ export default async function CaseStudyPage({
       <section className="px-5 pb-24 tablet:px-6 desktop:px-8 desktop:pb-[180px]">
         <div className="mx-auto w-full max-w-[1440px]">
           <p className="mono-label text-muted">(Next project)</p>
-          <a
+          <Link
             href={`/work/${next.slug}`}
             className="group mt-4 flex items-baseline gap-4 no-underline"
           >
@@ -170,7 +176,7 @@ export default async function CaseStudyPage({
             <span className="text-[clamp(40px,6vw,96px)] font-semibold leading-none tracking-[-0.05em] text-accent transition-transform group-hover:translate-x-2">
               ↗
             </span>
-          </a>
+          </Link>
         </div>
       </section>
     </main>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -63,10 +64,12 @@ export default async function ArticlePage({
             className="relative w-full overflow-hidden rounded-[4px]"
             style={{ height: "min(64vh, 560px)" }}
           >
-            <img
+            <Image
               src={article.cover}
               alt={article.title}
-              className="absolute inset-0 h-full w-full object-cover"
+              fill
+              sizes="(max-width: 810px) 100vw, 100vw"
+              className="object-cover"
             />
           </div>
         </div>

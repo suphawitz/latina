@@ -13,7 +13,9 @@ describe("/studio", () => {
     );
     expect(screen.getByText(/Est. 2014/)).toBeInTheDocument();
     const img = document.querySelector('[data-testid="studio-image"] img');
-    expect(img?.getAttribute("src")).toBe("/images/studio-workspace.jpg");
+    expect(decodeURIComponent(img?.getAttribute("src") ?? "")).toContain(
+      "/images/studio-workspace.jpg",
+    );
   });
 
   it("renders 4 values numbered", () => {

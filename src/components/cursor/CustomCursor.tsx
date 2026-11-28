@@ -118,7 +118,7 @@ export function CustomCursor({
         return;
       }
       const magnetHost = control ?? (link && link.getBoundingClientRect().height < 80 ? link : null);
-      if (magnetHost) {
+      if (magnetHost && magnetHost.getBoundingClientRect().height < 80) {
         const box = magnetHost.getBoundingClientRect();
         const cx = box.left + box.width / 2;
         const cy = box.top + box.height / 2;

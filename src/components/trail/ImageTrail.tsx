@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 import { useReducedMotion, useFinePointer } from "@/lib/hooks/useMediaQuery";
@@ -65,8 +66,26 @@ export function ImageTrail({
     ]);
 
     const t = setTimeout(() => {
-      setSpawned((list) => list.filter((img) => img.id !== id));
-      timeouts.current.delete(t);
+      // exit: fade + shrink + drop (spec) before removal
+      const node = document.querySelector(`[data-trail-id="${id}"]`);
+      const remove = () => {
+        setSpawned((list) => list.filter((img) => img.id !== id));
+        timeouts.current.delete(t);
+      };
+      if (node instanceof HTMLElement) {
+        gsap.to(node, {
+          opacity: 0,
+          scale: 0.85,
+          y: 24,
+          duration: 0.5,
+          ease: "power2.out",
+          onComplete: remove,
+        });
+        // hard safety: remove even if the tween was interrupted
+        setTimeout(remove, 600);
+      } else {
+        remove();
+      }
     }, LIFETIME * 1000);
     timeouts.current.add(t);
 
@@ -87,8 +106,10 @@ export function ImageTrail({
     <section
       data-testid="trail-section"
       onPointerMove={onPointerMove}
-      className={`relative w-full overflow-hidden ${animate ? "cursor-crosshair" : ""}`}
-      style={{ height: 620 }}
+      className={`relative h-[640px] w-full overflow-hidden tablet:h-[560px] desktop:h-[620px] ${
+        animate ? "cursor-crosshair" : ""
+      }`}
+
     >
       <div className="pointer-events-none absolute inset-0 z-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
         <span className="mono-label text-muted">{eyebrow}</span>
@@ -100,12 +121,14 @@ export function ImageTrail({
       {animate ? (
         <div className="absolute inset-0">
           {spawned.map((img) => (
-            <img
+            <Image
               key={img.id}
               data-testid="trail-img"
               data-trail-id={img.id}
               src={img.src}
               alt=""
+              width={IMG_W}
+              height={IMG_H}
               draggable={false}
               className="pointer-events-none absolute z-[1] rounded-[4px] object-cover"
               style={{
@@ -125,10 +148,12 @@ export function ImageTrail({
         >
           {images.slice(0, 6).map((src, i) => (
             <div key={i} className="relative min-h-20 overflow-hidden rounded-[4px]">
-              <img
+              <Image
                 src={src}
                 alt=""
-                className="absolute inset-0 h-full w-full object-cover"
+                fill
+                sizes="(max-width: 810px) 33vw, 30vw"
+                className="object-cover"
               />
             </div>
           ))}

@@ -19,14 +19,18 @@ function mouseMove(el: HTMLElement, x = 300, y = 200) {
 describe("HeroScroll", () => {
   it("renders dual-layer words: dark outside + light inside clip window", () => {
     render(<HeroScroll />);
+    // exactly ONE h1 (inner layer is aria-hidden spans — no duplicate heading)
     const h1s = document.querySelectorAll("h1");
-    expect(h1s.length).toBe(2);
+    expect(h1s.length).toBe(1);
     expect(h1s[0].textContent).toBe("LATINA");
     const words = document.querySelectorAll('[data-hero-word="LATINA"]');
     expect(words.length).toBe(2);
     // second line right-aligned word DEV©
     const dev = document.querySelectorAll('[data-hero-word="DEV©"]');
     expect(dev.length).toBe(2);
+    // inner word layer is hidden from AT
+    const innerLayer = words[1].closest("[aria-hidden='true']");
+    expect(innerLayer).not.toBeNull();
   });
 
   it("window starts with inset(33% 36% round 6px) clip", () => {
@@ -49,7 +53,10 @@ describe("HeroScroll", () => {
   it("uses the hero window image", () => {
     render(<HeroScroll />);
     const img = document.querySelector('[data-testid="hero-window"] img')!;
-    expect(img.getAttribute("src")).toBe("/images/hero-window.jpg");
+    // next/image src is the loader URL containing the original path
+    expect(decodeURIComponent(img.getAttribute("src")!)).toContain(
+      "/images/hero-window.jpg",
+    );
   });
 
   it("mouse parallax sets nonzero target; touch does not", () => {

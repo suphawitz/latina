@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { WordReveal } from "@/components/text/reveals";
@@ -35,10 +36,12 @@ export default function JournalPage() {
           >
             <div className="relative overflow-hidden rounded-[4px] bg-surface" style={{ height: 420 }}>
               <div className="absolute inset-0 scale-100 transition-transform duration-500 ease-out group-hover:scale-[1.06]">
-                <img
+                <Image
                   src={featured.cover}
                   alt={featured.title}
-                  className="absolute inset-0 h-full w-full object-cover"
+                  fill
+                  sizes="(max-width: 810px) 100vw, 50vw"
+                  className="object-cover"
                 />
               </div>
             </div>

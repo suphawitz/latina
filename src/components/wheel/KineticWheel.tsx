@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { SpringValue } from "@/lib/spring";
@@ -131,11 +132,13 @@ function CompactPreview({
   return (
     <div className="flex flex-col gap-4">
       <div className="relative aspect-video w-full overflow-hidden rounded-[4px] bg-surface">
-        <img
+        <Image
           key={item.image}
           src={item.image}
           alt={item.title}
-          className="absolute inset-0 h-full w-full object-cover"
+          fill
+          sizes="(max-width: 810px) 100vw, 40vw"
+          className="object-cover"
           style={{ animation: "fadeIn .2s ease" }}
         />
         <span className="mono-label absolute left-3 top-3 text-[#F2F1EE] mix-blend-difference">
@@ -350,7 +353,16 @@ function Wheel3D({
             touchAction: "pan-x",
           }}
         >
-          <div ref={blurRef} className="absolute inset-0">
+          <div
+            ref={blurRef}
+            className="absolute inset-0"
+            style={{
+              WebkitMaskImage:
+                "linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%)",
+              maskImage:
+                "linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%)",
+            }}
+          >
             {/* divider lines */}
             <div
               aria-hidden="true"
@@ -365,7 +377,6 @@ function Wheel3D({
             {/* 3D wheel */}
             <div
               ref={wheelRef}
-              aria-hidden="true"
               className="absolute left-0 right-0 top-1/2 h-0"
               style={{
                 transformStyle: "preserve-3d",
@@ -414,28 +425,19 @@ function Wheel3D({
             <span className="mono-label absolute right-0 text-muted" style={{ top: `calc(50% - ${visualH / 2 + 28}px)` }}>
               ({pad2(active + 1)}/{pad2(n)})
             </span>
-            {/* mask fade */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={{
-                WebkitMaskImage:
-                  "linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%)",
-                maskImage:
-                  "linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%)",
-              }}
-            />
           </div>
         </div>
 
         {showPreview && (
           <div className="hidden desktop:block" style={{ width: "min(520px, 38vw)" }}>
             <div className="relative w-full overflow-hidden rounded-[4px] bg-surface" style={{ aspectRatio: "4 / 5", maxHeight: "calc(100vh - 300px)", minHeight: 260 }}>
-              <img
+              <Image
                 key={current.image}
                 src={current.image}
                 alt={current.title}
-                className="absolute inset-0 h-full w-full object-cover"
+                fill
+                sizes="38vw"
+                className="object-cover"
                 style={{ animation: "fadeIn .2s ease" }}
               />
               <span className="mono-label absolute left-3 top-3 text-[#F2F1EE] mix-blend-difference">

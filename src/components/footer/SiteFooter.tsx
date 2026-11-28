@@ -21,7 +21,7 @@ export function SiteFooter() {
       {/* Top row */}
       <div className="flex flex-col gap-8 border-b border-[color-mix(in_srgb,currentColor_18%,transparent)] pb-12 tablet:flex-row tablet:items-end tablet:justify-between">
         <div className="max-w-md">
-          <p className="mono-label mb-3 text-(--footer-muted) opacity-60">
+          <p className="mono-label mb-3 opacity-60">
             (Got a weird idea?)
           </p>
           <h2 className="text-[clamp(28px,4vw,56px)] font-medium leading-[1.05] tracking-[-0.04em]">
@@ -31,7 +31,7 @@ export function SiteFooter() {
         <ScrambleText
           text="hello@latina-dev.studio"
           link="mailto:hello@latina-dev.studio"
-          trigger="hover"
+          trigger="both"
           className="text-[22px] font-medium tracking-[-0.04em] tablet:text-[28px]"
         />
       </div>

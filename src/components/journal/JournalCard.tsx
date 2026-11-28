@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 
 export type JournalArticleMeta = {
@@ -25,11 +26,13 @@ export function JournalCard({ article }: { article: JournalArticleMeta }) {
           data-testid="journal-cover"
           className="absolute inset-0 scale-100 transition-transform duration-300 ease-out will-change-transform group-hover:scale-[1.06]"
         >
-          <img
+          <Image
             src={article.cover}
             alt=""
+            fill
+            sizes="(max-width: 810px) 100vw, 33vw"
             draggable={false}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="object-cover"
           />
         </div>
       </div>

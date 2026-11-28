@@ -26,7 +26,7 @@ function StatusDot() {
       opacity: 0.25,
       rotate: 360,
       duration: 1.1,
-      ease: "power2.inOut", // ≈ [.44,0,.56,1]
+      ease: "dotLoop",
       repeat: -1,
       yoyo: true,
       repeatDelay: 0,

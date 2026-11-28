@@ -81,3 +81,17 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .lanyard-marquee { animation: none; }
 }
+
+/* Reduced-motion: disable small decorative transitions (burger morph,
+   toggle morph, accordion icon, hover scales/tilts) */
+@media (prefers-reduced-motion: reduce) {
+  .transition-transform,
+  .transition-colors,
+  .hover\:-rotate-1:hover,
+  .hover\:scale-\[1\.06\]:hover,
+  .group-hover\:scale-\[1\.06\],
+  .group-hover\:scale-\[1\.02\] {
+    transition: none !important;
+    transform: none !important;
+  }
+}

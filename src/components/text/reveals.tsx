@@ -24,19 +24,22 @@ export function WordReveal({
     const el = ref.current;
     if (reduced || !el) return;
     const words = splitWords(el);
-    gsap.fromTo(
-      words,
-      { opacity: 0.001, filter: "blur(6px)", y: 18 },
-      {
-        opacity: 1,
-        filter: "blur(0px)",
-        y: 0,
-        duration: 0.7,
-        ease: "back.out(1.2)",
-        stagger: 0.05,
-        scrollTrigger: { trigger: el, start: "top 70%", once: true },
-      },
-    );
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        words,
+        { opacity: 0.001, filter: "blur(6px)", y: 18 },
+        {
+          opacity: 1,
+          filter: "blur(0px)",
+          y: 0,
+          duration: 0.7,
+          ease: "back.out(1.2)",
+          stagger: 0.05,
+          scrollTrigger: { trigger: el, start: "top 70%", once: true },
+        },
+      );
+    }, el);
+    return () => ctx.revert();
   }, [reduced]);
 
   const TagAny = Tag as ElementType;
@@ -61,20 +64,23 @@ export function CharReveal({
     if (reduced || !el) return;
     splitWords(el);
     const chars = splitChars(el);
-    gsap.fromTo(
-      chars,
-      { opacity: 0.001, filter: "blur(10px)", rotate: 8, y: 40 },
-      {
-        opacity: 1,
-        filter: "blur(0px)",
-        rotate: 0,
-        y: 0,
-        duration: 0.8,
-        ease: "back.out(1.5)",
-        stagger: 0.05,
-        scrollTrigger: { trigger: el, start: "top 70%", once: true },
-      },
-    );
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        chars,
+        { opacity: 0.001, filter: "blur(10px)", rotate: 8, y: 40 },
+        {
+          opacity: 1,
+          filter: "blur(0px)",
+          rotate: 0,
+          y: 0,
+          duration: 0.8,
+          ease: "back.out(1.5)",
+          stagger: 0.05,
+          scrollTrigger: { trigger: el, start: "top 70%", once: true },
+        },
+      );
+    }, el);
+    return () => ctx.revert();
   }, [reduced]);
 
   const TagAny = Tag as ElementType;

@@ -28,7 +28,7 @@ export default function ServicesPage() {
       {/* Wheel */}
       <section className="px-5 pb-20 tablet:px-6 desktop:px-8 desktop:pb-[140px]">
         <div className="mx-auto w-full max-w-[1440px]">
-          <KineticWheel items={services} stickyTop={90} />
+          <KineticWheel items={services} stickyTop={110} />
         </div>
       </section>
 

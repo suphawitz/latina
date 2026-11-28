@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
@@ -134,11 +135,13 @@ function AccordionRow({
               className="absolute inset-0 transition-transform duration-1100 ease-[cubic-bezier(0.22,1,0.36,1)]"
               style={{ transform: expanded ? "scale(1)" : "scale(1.15)" }}
             >
-              <img
+              <Image
                 src={p.cover}
                 alt={p.title}
+                fill
+                sizes="(max-width: 810px) 100vw, 16vw"
                 draggable={false}
-                className="h-full w-full object-cover transition-[filter] duration-300"
+                className="object-cover transition-[filter] duration-300"
                 style={{ filter: expanded ? "brightness(1)" : "brightness(0.8)" }}
               />
             </div>
@@ -216,11 +219,13 @@ function MobileCarousel({ projects }: { projects: WorkRowProject[] }) {
           className="flex w-[78%] shrink-0 snap-start flex-col gap-3 no-underline"
         >
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px]">
-            <img
+            <Image
               src={p.cover}
               alt={p.title}
+              fill
+              sizes="(max-width: 810px) 78vw, 50vw"
               draggable={false}
-              className="absolute inset-0 h-full w-full object-cover"
+              className="object-cover"
             />
           </div>
           <div className="flex items-baseline justify-between gap-3">
