@@ -69,12 +69,13 @@ function AccordionRow({
     growRef.current = projects.map(
       (_, i) => new SpringValue(1, { stiffness: 170, damping: 26, mass: 0.9 }),
     );
-    const unsubs = growRef.current.map((spring, i) =>
-      spring.onUpdate((v) => {
-        const card = cardRefs.current[i];
+    const unsubs = growRef.current.map((spring, i) => {
+      const card = cardRefs.current[i];
+      if (card) card.style.flexGrow = "1";
+      return spring.onUpdate((v) => {
         if (card) card.style.flexGrow = String(v);
-      }),
-    );
+      });
+    });
     return () => {
       unsubs.forEach((u) => u());
       growRef.current.forEach((s) => s.destroy());
@@ -127,8 +128,8 @@ function AccordionRow({
               setGrow(i);
             }}
             onKeyDown={(e) => onKeyNav(e, i)}
-            className="group relative block min-w-0 overflow-hidden rounded-[4px] no-underline outline-offset-3"
-            style={{ flexBasis: 0, flexGrow: 1 }}
+            className="group relative block min-w-0 shrink grow-0 basis-0 overflow-hidden rounded-[4px] no-underline outline-offset-3"
+            style={{ flexGrow: 1 }}
           >
             {/* image — scales 1.15→1 when expanded */}
             <div
