@@ -26,6 +26,21 @@ Object.defineProperty(document, "fonts", {
   },
 });
 
+// lenis (and components) need ResizeObserver; jsdom lacks it.
+class ResizeObserverStub {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+Object.defineProperty(window, "ResizeObserver", {
+  writable: true,
+  value: ResizeObserverStub,
+});
+Object.defineProperty(globalThis, "ResizeObserver", {
+  writable: true,
+  value: ResizeObserverStub,
+});
+
 // gsap's _getMatrix reparents any element whose offsetParent is null to
 // <html> "to measure it" and reinserts it — jsdom always reports null, and
 // the round-trip shuffles sibling text nodes. Make jsdom look laid-out so

@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { NAV_LINKS } from "@/components/header/SiteHeader";
 import { BurgerIcon } from "@/components/header/BurgerIcon";
 import { gsap } from "@/lib/gsap";
+import { getLenis } from "@/lib/lenis";
 
 const EASE = "menu";
 
@@ -60,13 +61,16 @@ export function BurgerOverlay({
     };
   }, [open, mounted]);
 
-  // scroll lock
+  // scroll lock — pause Lenis too, body overflow is only the fallback
   useEffect(() => {
+    const lenis = getLenis();
     if (!open) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    lenis?.stop();
     return () => {
       document.body.style.overflow = prev;
+      lenis?.start();
     };
   }, [open]);
 
