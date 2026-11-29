@@ -16,6 +16,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
   useEffect(() => {
     const el = ref.current;
     if (reduced || !el) return;
+    (window as unknown as Record<string, unknown>).__ptLog = ["effect-run reduced=" + reduced];
     const tween = gsap.fromTo(
       el,
       { opacity: 0, y: 24, filter: "blur(6px)" },
@@ -25,9 +26,19 @@ export function PageTransition({ children }: { children: ReactNode }) {
         filter: "blur(0px)",
         duration: 0.6,
         ease: "outCubic",
+        onUpdate: () => {
+          (window as unknown as Record<string, unknown>).__ptLog = [
+            ...((window as unknown as Record<string, unknown>).__ptLog as string[] || []),
+            "tick " + gsap.getProperty(el, "opacity"),
+          ];
+        },
       },
     );
     return () => {
+      (window as unknown as Record<string, unknown>).__ptLog = [
+        ...((window as unknown as Record<string, unknown>).__ptLog as string[] || []),
+        "cleanup killed=" + tween.progress(),
+      ];
       tween.kill();
     };
   }, [reduced]);
