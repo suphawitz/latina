@@ -52,9 +52,24 @@ function StatusDot() {
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Lenis animates real scrollTop, so native scroll events fire
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-10 h-[68px] w-full bg-transparent">
+    <header
+      className={`sticky top-0 z-10 h-[68px] w-full transition-[background-color,backdrop-filter,border-color] duration-300 ${
+        scrolled
+          ? "border-b border-border bg-[color-mix(in_srgb,var(--bg)_72%,transparent)] backdrop-blur-md"
+          : "border-b border-transparent bg-transparent"
+      }`}
+    >
       <div className="flex h-full items-center justify-between px-5 desktop:px-8">
         <Link
           href="/"

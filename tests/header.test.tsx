@@ -34,6 +34,25 @@ describe("SiteHeader", () => {
     expect(dot).toHaveClass("bg-accent");
   });
 
+  it("is transparent at top, frosted after scrolling", async () => {
+    render(<SiteHeader />);
+    const header = document.querySelector("header")!;
+    expect(header.className).not.toContain("backdrop-blur");
+    // simulate scrolling past the threshold (Lenis animates real scrollTop,
+    // so native scroll events fire)
+    await act(async () => {
+      Object.defineProperty(window, "scrollY", { configurable: true, value: 200 });
+      window.dispatchEvent(new Event("scroll"));
+    });
+    expect(header.className).toContain("backdrop-blur");
+    expect(header.className).toContain("bg-[color-mix");
+    await act(async () => {
+      Object.defineProperty(window, "scrollY", { configurable: true, value: 0 });
+      window.dispatchEvent(new Event("scroll"));
+    });
+    expect(header.className).not.toContain("backdrop-blur");
+  });
+
   it("renders theme toggle", () => {
     render(<SiteHeader />);
     expect(
