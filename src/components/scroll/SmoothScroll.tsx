@@ -23,13 +23,22 @@ export function SmoothScroll() {
       touchMultiplier: 1.4,
     });
     setLenis(lenis);
+    // debug handle (harmless in prod)
+    (window as unknown as Record<string, unknown>).__lenis = lenis;
 
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    // Lenis caches its scroll limit at init — if fonts/images grow the page
+    // afterwards it would freeze at the stale limit. Re-measure whenever the
+    // document height changes.
+    const ro = new ResizeObserver(() => lenis.resize());
+    ro.observe(document.documentElement);
+
     return () => {
+      ro.disconnect();
       gsap.ticker.remove(tick);
       lenis.destroy();
       setLenis(null);
