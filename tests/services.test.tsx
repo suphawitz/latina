@@ -12,18 +12,24 @@ describe("Accordion", () => {
     { title: "Websites", body: "Editorial marketing sites.", meta: "UX · Dev" },
   ];
 
-  it("first row open by default; click toggles rows", () => {
+  it("first row open by default; click toggles rows with animated body", () => {
     render(<Accordion rows={ROWS} defaultOpen={0} />);
     const rows = document.querySelectorAll('[data-testid="accordion-row"]');
     expect(rows[0].getAttribute("data-open")).toBe("true");
     expect(rows[1].getAttribute("data-open")).toBe("false");
+    // open body expands via animated grid rows (1fr), closed collapses (0fr)
+    const openBody = rows[0].querySelector('[data-testid="accordion-body"]')!;
+    expect(openBody.className).toContain("grid-rows-[1fr]");
+    const closedBody = rows[1].querySelector('[data-testid="accordion-body"]')!;
+    expect(closedBody.className).toContain("grid-rows-[0fr]");
     act(() => {
       fireEvent.click(rows[1].querySelector("button")!);
     });
     expect(rows[1].getAttribute("data-open")).toBe("true");
     expect(rows[0].getAttribute("data-open")).toBe("false");
-    // body visible when open, hidden when closed
-    expect(document.querySelectorAll('[data-testid="accordion-body"]:not([hidden])').length).toBe(1);
+    expect(
+      rows[1].querySelector('[data-testid="accordion-body"]')!.className,
+    ).toContain("grid-rows-[1fr]");
   });
 
   it("plus icon rotates when open", () => {

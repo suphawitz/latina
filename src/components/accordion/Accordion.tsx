@@ -58,11 +58,13 @@ export function Accordion({
               </span>
             </button>
             <div
-              hidden={!isOpen}
               data-testid="accordion-body"
-              className="overflow-hidden"
+              aria-hidden={!isOpen}
+              className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+              }`}
             >
-              <div className="flex flex-col gap-3 pb-6 pl-0">
+              <div className="flex flex-col gap-3 overflow-hidden pb-6 pl-0">
                 <p className="m-0 max-w-[640px] text-[16px] leading-[1.5] text-muted">
                   {row.body}
                 </p>
