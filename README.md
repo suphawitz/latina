@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LATINA DEV — Creative Agency Website
 
-## Getting Started
+> Multi-page independent creative agency portfolio built with Next.js 15 (App Router), Tailwind CSS v4, GSAP, and Lenis smooth scroll, featuring a scroll-expanding hero, vertical selected-work panels, interactive service previews, velocity marquee, cursor image trail, and custom scramble text animations.
 
-First, run the development server:
+![Desktop Full-Page Preview](./docs/preview-desktop.png)
+
+## Page Structure (Hero → Footer)
+
+- **Header (`SiteHeader`, `LiveClock`, `ThemeToggle`, `BurgerOverlay`):** Top navigation bar (`Work`, `Studio`, `Services`, `Journal`, `Contact`), live Berlin studio clock, theme switcher, and full-screen burger menu overlay.
+- **Hero (`HeroScroll`, `HeroLabels`):** Editorial `LATINA DEV©` headline framing an inset architectural stairwell image that scales on scroll.
+- **Manifesto (`Manifesto`):** Positioning statement (*"We're a small, stubborn studio for brands that would rather be remembered than liked."*) with links to `/studio` and `/services`.
+- **Selected Work:** Six tall vertical project showcase columns linking to individual case studies.
+- **Capabilities (`HomeSections`):** Interactive 6-row service selector (*Brand Identity*, *Websites*, *Motion*, *Campaigns*, *Products*, *Strategy*) paired with a live preview image card.
+- **Velocity Marquee & Stats (`VelocityMarquee`, `StatsGrid`):** Scroll-velocity client ticker (*Arc Mobility*, *Kinfolk*, *Oatside*, etc.) and studio metrics grid.
+- **Cursor Playground (`ImageTrail`):** Interactive cursor-following image trail (*"Move your cursor. Fridays are for side quests."*).
+- **Journal (`JournalCard`):** Three studio articles (*"Notes from the studio"*).
+- **CTA & Footer (`CallToAction`, `SiteFooter`):** *"Let's make the internet weirder."* callout leading into a dark multi-column footer (`hello@latina-dev.studio`, newsletter form, and full-width `LATINA DEV` wordmark).
+
+## Tech Stack
+
+- **Framework:** Next.js 15 (App Router) + React 19 + TypeScript
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/postcss`)
+- **Motion & Scroll:** GSAP, Lenis smooth scroll, custom scramble text & kinetic wheel components
+- **Testing:** Vitest + Testing Library (`jsdom`)
+
+## Routes
+
+- `/` — Main agency homepage
+- `/work`, `/studio`, `/services`, `/journal`, `/contact` — Multi-page studio routes
+
+## Quick Start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # Start dev server at http://localhost:4320
+npm run build    # Production build
+npm run start    # Serve production build
+npm run lint     # Run ESLint
+npm test         # Run Vitest suite
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
